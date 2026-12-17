@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the Fed follow a rule? | Pouria Rostamicheri</title>
+<meta name="description" content="Course project at BI: the Taylor rule for interest rates, tested in R on data from the United States.">
+<link rel="canonical" href="https://pouria-rostamicheri.github.io/work/fed-taylor-rule.html">
+<link rel="alternate" hreflang="en" href="https://pouria-rostamicheri.github.io/work/fed-taylor-rule.html">
+<link rel="alternate" hreflang="nb" href="https://pouria-rostamicheri.github.io/no/work/fed-taylor-rule.html">
+<link rel="alternate" hreflang="fa" href="https://pouria-rostamicheri.github.io/fa/work/fed-taylor-rule.html">
+<meta name="author" content="Pouria Rostamicheri">
+<meta property="og:image" content="https://pouria-rostamicheri.github.io/img/portrait.webp">
+<meta property="og:title" content="Does the Fed follow a rule? | Pouria Rostamicheri">
+<meta property="og:description" content="Course project at BI: the Taylor rule for interest rates, tested in R on data from the United States.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="name" href="../index.html">Pouria Rostamicheri</a>
+<nav aria-label="Main"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a><a href="../index.html#news">News</a><a href="../index.html#contact">Contact</a></nav>
+<div class="langs" role="group" aria-label="Language" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3.2 3 4.4 6 4.4 9.2s-1.2 6.2-4.4 9.2c-3.2-3-4.4-6-4.4-9.2S8.800 5.800 12 2.800Z"/></svg><a href="../work/fed-taylor-rule.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="../no/work/fed-taylor-rule.html" hreflang="nb" lang="nb" title="Norsk">NO</a><a href="../fa/work/fed-taylor-rule.html" hreflang="fa" lang="fa" title="فارسی">فا</a></div>
+</div></header>
+<main>
+<article class="case"><header class="casehead"><div class="wrap"><p class="back"><a href="../index.html#work">All projects</a></p><h1>Does the Fed follow a rule?</h1><p class="lead">A famous rule says how a central bank should set its interest rate. We tested if the central bank of the United States has done it.</p><p class="meta">Course project in Research Methods in Finance at BI Norwegian Business School, 2025, in a team of five. Done in R.</p></div></header><div class="wrap casebody"><dl class="facts"><div><dt>168</dt><dd>quarters, 1983 to 2024</dd></div><div><dt>1.5</dt><dd>points: what the rule says for one point of inflation</dd></div><div><dt>1.7</dt><dd>points: what the Fed did before 2008</dd></div><div><dt>0</dt><dd>points: what it did after 2008, about</dd></div></dl>
+<h2>The question</h2><p>In 1993 the economist John Taylor described a simple rule. When inflation is one percentage point higher, the central bank should raise its rate by 1.5 points. It should also raise the rate when the economy produces more than normal. We wanted to see if the Federal Reserve, the Fed, really does this.</p>
+<h2>What we did</h2><p>We used public quarterly data from the Fed's own database: its interest rate, inflation and the gap between actual and normal production. We ran regressions in R for the whole period, and then for the years before and after the financial crisis in 2008.</p>
+<h2>What we found</h2><p>Before 2008 the Fed followed the rule closely, even a little more strongly than Taylor said. After 2008 the link between inflation and the rate disappears. One likely reason is that the rate was near zero for many years and could hardly go lower.</p><figure class="bars grow"><div class="row"><span class="lab">Inflation, 1983–2007</span><span class="track zero"><i class="b1" style="left:50.0%;width:42.5%"></i></span><span class="val">+1.70</span></div><div class="row"><span class="lab">Inflation, 2008–2024</span><span class="track zero"><i class="b0 neg" style="left:48.2%;width:1.8%"></i></span><span class="val">−0.07</span></div><div class="row"><span class="lab">Production, 1983–2007</span><span class="track zero"><i class="b1" style="left:50.0%;width:7.0%"></i></span><span class="val">+0.28</span></div><div class="row"><span class="lab">Production, 2008–2024</span><span class="track zero"><i class="b1" style="left:50.0%;width:13.5%"></i></span><span class="val">+0.54</span></div><div class="row ends" aria-hidden="true"><span></span><span class="two"><span>← lower rate</span><span>higher rate →</span></span><span></span></div><figcaption>Change in the Fed's interest rate, in percentage points, when inflation or the production gap is one point higher. After 2008 the figure for inflation is so small that it could be zero.</figcaption></figure>
+<p>One warning: an interest rate changes slowly, so each quarter looks much like the one before. When we corrected for this, the result for the whole period became less certain.</p>
+<h2>What I take with me</h2><p>A rule can fit for 25 years and then stop working. It is worth checking a result in different periods before trusting it.</p></div></article>
+</main>
+<footer><div class="wrap">Pouria Rostamicheri (Pouria Rostami Cheri, پوریا رستمی چری). Oslo, 2026</div></footer>
+<script src="../shap.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
