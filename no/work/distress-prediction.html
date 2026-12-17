@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Å forutsi økonomiske vanskeligheter | Pouria Rostamicheri</title>
+<meta name="description" content="Masteroppgave ved BI om å forutsi økonomiske vanskeligheter i britiske børsnoterte selskaper med økonometri og maskinlæring.">
+<link rel="canonical" href="https://pouria-rostamicheri.github.io/no/work/distress-prediction.html">
+<link rel="alternate" hreflang="en" href="https://pouria-rostamicheri.github.io/work/distress-prediction.html">
+<link rel="alternate" hreflang="nb" href="https://pouria-rostamicheri.github.io/no/work/distress-prediction.html">
+<link rel="alternate" hreflang="fa" href="https://pouria-rostamicheri.github.io/fa/work/distress-prediction.html">
+<meta name="author" content="Pouria Rostamicheri">
+<meta property="og:image" content="https://pouria-rostamicheri.github.io/img/portrait.webp">
+<meta property="og:title" content="Å forutsi økonomiske vanskeligheter | Pouria Rostamicheri">
+<meta property="og:description" content="Masteroppgave ved BI om å forutsi økonomiske vanskeligheter i britiske børsnoterte selskaper med økonometri og maskinlæring.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="name" href="../index.html">Pouria Rostamicheri</a>
+<nav aria-label="Hovedmeny"><a href="../index.html#work">Prosjekter</a><a href="../index.html#experience">Erfaring</a><a href="../index.html#publications">Publikasjoner</a><a href="../index.html#news">Nyheter</a><a href="../index.html#contact">Kontakt</a></nav>
+<div class="langs" role="group" aria-label="Språk" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3.2 3 4.4 6 4.4 9.2s-1.2 6.2-4.4 9.2c-3.2-3-4.4-6-4.4-9.2S8.800 5.800 12 2.800Z"/></svg><a href="../../work/distress-prediction.html" hreflang="en" lang="en" title="English">EN</a><a href="../../no/work/distress-prediction.html" hreflang="nb" lang="nb" title="Norsk" aria-current="true">NO</a><a href="../../fa/work/distress-prediction.html" hreflang="fa" lang="fa" title="فارسی">فا</a></div>
+</div></header>
+<main>
+<article class="case"><header class="casehead"><div class="wrap"><p class="back"><a href="../index.html#work">Alle prosjekter</a></p><h1>Å forutsi økonomiske vanskeligheter</h1><p class="lead">Kan vi se at et selskap vil få problemer med å betale rentene sine, før det skjer?</p><p class="meta">Masteroppgave ved Handelshøyskolen BI, 2026, karakter A. Skrevet av to studenter.</p></div></header><div class="wrap casebody"><dl class="facts"><div><dt>357</dt><dd>ikke-finansielle selskaper på Londonbørsen</dd></div><div><dt>2 214</dt><dd>selskapsår, 2016 til 2024</dd></div><div><dt>6,9 %</dt><dd>av dem i vanskeligheter</dd></div><div><dt>&gt; 0,81</dt><dd>AUC for den beste modellen, XGBoost</dd></div></dl>
+<h2>Spørsmålet</h2><p>Få børsnoterte selskaper går konkurs, men mange er nær. Vi regnet et selskap som i vanskeligheter når driftsresultatet ikke dekket rentene. Det viser problemet tidligere enn en konkurs gjør.</p><figure class="cols grow"><div class="plot"><div><b>4,3<s>%</s></b><i class="b0" style="height:26.380368098159508%"></i><span><s>20</s>16</span></div><div><b>3,6<s>%</s></b><i class="b0" style="height:22.085889570552148%"></i><span><s>20</s>17</span></div><div><b>3,8<s>%</s></b><i class="b0" style="height:23.31288343558282%"></i><span><s>20</s>18</span></div><div><b>4,3<s>%</s></b><i class="b0" style="height:26.380368098159508%"></i><span><s>20</s>19</span></div><div><b>16,3<s>%</s></b><i class="b1" style="height:100.0%"></i><span><s>20</s>20</span></div><div><b>13,9<s>%</s></b><i class="b1" style="height:85.2760736196319%"></i><span><s>20</s>21</span></div><div><b>4,8<s>%</s></b><i class="b0" style="height:29.447852760736193%"></i><span><s>20</s>22</span></div><div><b>4,6<s>%</s></b><i class="b0" style="height:28.22085889570552%"></i><span><s>20</s>23</span></div><div><b>4,4<s>%</s></b><i class="b0" style="height:26.993865030674847%"></i><span><s>20</s>24</span></div></div><figcaption>Andel selskaper i vanskeligheter hvert år, i prosent. De to høye årene er pandemien.</figcaption></figure>
+<h2>Hva vi gjorde</h2><p>Vi kombinerte regnskaps-, markeds-, makro-, eierstyrings- og ESG-data fra Refinitiv Eikon. Deretter sammenlignet vi to tradisjonelle modeller, en panel-logit og en hasardmodell, med to maskinlæringsmodeller, Random Forest og XGBoost.</p><p>Vi trente modellene på 2016 til 2022 og testet dem på 2023 og 2024, år modellene aldri hadde sett. En tilfeldig deling ville ha sluppet informasjon fra fremtiden inn i treningsdataene.</p>
+<h2>Hva vi fant</h2><p>Regnskapet alene forteller ikke hele historien. Den største forbedringen kom da vi la til det aksjemarkedet visste om selskapet.</p><figure class="bars grow"><div class="row"><span class="lab">Bare regnskap</span><span class="track"><i class="b0" style="left:0%;width:73%"></i></span><span class="val">0,73</span></div><div class="row"><span class="lab">+ økonomi</span><span class="track"><i class="b0" style="left:0%;width:73.4%"></i></span><span class="val">0,73</span></div><div class="row"><span class="lab">+ marked</span><span class="track"><i class="b1" style="left:0%;width:81.1%"></i></span><span class="val">0,81</span></div><div class="row"><span class="lab">+ eierstyring</span><span class="track"><i class="b1" style="left:0%;width:81.8%"></i></span><span class="val">0,82</span></div><figcaption>AUC for XGBoost på 2023 og 2024. 0,5 er gjetning og 1 er perfekt; søylene starter på 0.</figcaption></figure>
+<p>Vi brukte SHAP-verdier for å åpne modellen og se hva hvert signal gjorde med hver prediksjon.</p><div class="dark"><div class="shap"><div class="key"><span>Lav verdi</span><i></i><span>Høy verdi</span></div><canvas id="shap" role="img" aria-label="Figur med de åtte viktigste signalene i modellen. Hver prikk er ett selskap i ett år, 2023 eller 2024. Prikker til høyre øker den forutsagte risikoen, prikker til venstre senker den. Lav aksjeavkastning, lav totalrentabilitet og lav kontantstrøm øker den som oftest."></canvas></div><p class="cap">De åtte viktigste signalene. Hver prikk er ett selskapsår i testdataene. Figuren er laget på nytt for denne siden med koden fra oppgaven, så den er litt forskjellig fra den trykte.</p></div>
+<h2>Hva jeg tar med meg</h2><p>Den mest nøyaktige modellen er ikke alltid den du kan forklare. De tradisjonelle modellene var svakere, men lettere å forstå, så jeg ville brukt begge sammen.</p>
+<p class="where">Skrevet sammen med Sepideh Mousavi Armaghankhaneh. Veileder: Dr. Negar Ghanbari.</p></div></article>
+</main>
+<footer><div class="wrap">Pouria Rostamicheri (Pouria Rostami Cheri, پوریا رستمی چری). Oslo, 2026</div></footer>
+<script src="../../shap.js"></script>
+<script src="../../site.js"></script>
+</body>
+</html>
